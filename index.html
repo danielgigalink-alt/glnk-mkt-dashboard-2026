@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- ============================================================
+         GLNK MKT DASHBOARD 2026
+         ============================================================
+         Autor: Especialista M3/Dashboards
+         Versão: 1.0.0
+         Data: Dezembro 2025
+         
+         Dashboard de Marketing seguindo Material Design 3
+         ============================================================ -->
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard de Marketing GLNK 2026">
+    <meta name="theme-color" content="#1a73e8">
+    
+    <title>GLNK MKT Dashboard 2026</title>
+    
+    <!-- Fontes do Google (Roboto - padrão M3) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols (Ícones M3) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- CSS do Dashboard -->
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+    <!-- ============================================================
+         ESTRUTURA PRINCIPAL
+         ============================================================ -->
+    
+    <!-- Barra de Navegação Superior -->
+    <header class="top-app-bar">
+        <div class="top-app-bar__leading">
+            <button class="icon-button" id="btn-menu" aria-label="Menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <h1 class="top-app-bar__title">GLNK MKT Dashboard</h1>
+        </div>
+        <div class="top-app-bar__trailing">
+            <!-- Seletor de Período -->
+            <div class="period-selector">
+                <select id="select-periodo" class="select-field">
+                    <option value="7">Últimos 7 dias</option>
+                    <option value="15">Últimos 15 dias</option>
+                    <option value="30" selected>Últimos 30 dias</option>
+                    <option value="90">Últimos 90 dias</option>
+                    <option value="all">Todo o período</option>
+                </select>
+            </div>
+            <!-- Botão de Tema -->
+            <button class="icon-button" id="btn-theme" aria-label="Alternar tema">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+            <!-- Botão de Atualizar -->
+            <button class="icon-button" id="btn-refresh" aria-label="Atualizar dados">
+                <span class="material-symbols-outlined">refresh</span>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Navegação Lateral (Drawer) -->
+    <aside class="navigation-drawer" id="nav-drawer">
+        <div class="drawer-header">
+            <span class="drawer-title">Navegação</span>
+        </div>
+        <nav class="drawer-content">
+            <a href="#visao-geral" class="nav-item active" data-section="visao-geral">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="nav-label">Visão Geral</span>
+            </a>
+            <a href="#leads" class="nav-item" data-section="leads">
+                <span class="material-symbols-outlined">people</span>
+                <span class="nav-label">Leads</span>
+            </a>
+            <a href="#investimentos" class="nav-item" data-section="investimentos">
+                <span class="material-symbols-outlined">payments</span>
+                <span class="nav-label">Investimentos</span>
+            </a>
+            <a href="#canais" class="nav-item" data-section="canais">
+                <span class="material-symbols-outlined">hub</span>
+                <span class="nav-label">Canais</span>
+            </a>
+            <a href="#comparativo" class="nav-item" data-section="comparativo">
+                <span class="material-symbols-outlined">compare</span>
+                <span class="nav-label">Comparativo</span>
+            </a>
+        </nav>
+        <div class="drawer-footer">
+            <span class="update-info" id="update-info">
+                Última atualização: --
+            </span>
+        </div>
+    </aside>
+    
+    <!-- Overlay para fechar drawer em mobile -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        
+        <!-- ========================================================
+             SEÇÃO: VISÃO GERAL
+             ======================================================== -->
+        <section class="dashboard-section active" id="section-visao-geral">
+            <div class="section-header">
+                <h2 class="section-title">Visão Geral</h2>
+                <p class="section-subtitle">Resumo dos principais indicadores</p>
+            </div>
+            
+            <!-- Cards de KPIs -->
+            <div class="kpi-grid">
+                <!-- KPI: Leads Criados -->
+                <div class="kpi-card" data-kpi="leads-criados">
+                    <div class="kpi-icon">
+                        <span class="material-symbols-outlined">person_add</span>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Leads Criados</span>
+                        <span class="kpi-value" id="kpi-leads-criados">--</span>
+                        <span class="kpi-trend" id="trend-leads-criados"></span>
+                    </div>
+                </div>
+                
+                <!-- KPI: Leads Ganhos -->
+                <div class="kpi-card" data-kpi="leads-ganhos">
+                    <div class="kpi-icon success">
+                        <span class="material-symbols-outlined">emoji_events</span>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Leads Ganhos</span>
+                        <span class="kpi-value" id="kpi-leads-ganhos">--</span>
+                        <span class="kpi-trend" id="trend-leads-ganhos"></span>
+                    </div>
+                </div>
+                
+                <!-- KPI: Taxa de Conversão -->
+                <div class="kpi-card" data-kpi="taxa-conversao">
+                    <div class="kpi-icon info">
+                        <span class="material-symbols-outlined">percent</span>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Taxa de Conversão</span>
+                        <span class="kpi-value" id="kpi-taxa-conversao">--</span>
+                        <span class="kpi-trend" id="trend-taxa-conversao"></span>
+                    </div>
+                </div>
+                
+                <!-- KPI: Investimento Total -->
+                <div class="kpi-card" data-kpi="investimento">
+                    <div class="kpi-icon warning">
+                        <span class="material-symbols-outlined">account_balance_wallet</span>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Investimento Total</span>
+                        <span class="kpi-value" id="kpi-investimento">--</span>
+                        <span class="kpi-trend" id="trend-investimento"></span>
+                    </div>
+                </div>
+                
+                <!-- KPI: Custo por Lead -->
+                <div class="kpi-card" data-kpi="custo-lead">
+                    <div class="kpi-icon">
+                        <span class="material-symbols-outlined">price_check</span>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Custo por Lead</span>
+                        <span class="kpi-value" id="kpi-custo-lead">--</span>
+                        <span class="kpi-trend" id="trend-custo-lead"></span>
+                    </div>
+                </div>
+                
+                <!-- KPI: ROI -->
+                <div class="kpi-card" data-kpi="roi">
+                    <div class="kpi-icon success">
+                        <span class="material-symbols-outlined">trending_up</span>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">ROI</span>
+                        <span class="kpi-value" id="kpi-roi">--</span>
+                        <span class="kpi-trend" id="trend-roi"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráficos da Visão Geral -->
+            <div class="charts-grid">
+                <!-- Gráfico: Evolução de Leads -->
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Evolução de Leads</h3>
+                        <div class="chart-actions">
+                            <button class="chip active" data-view="diario">Diário</button>
+                            <button class="chip" data-view="semanal">Semanal</button>
+                            <button class="chip" data-view="mensal">Mensal</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-evolucao-leads"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Gráfico: Investimento por Canal -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Investimento por Canal</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-investimento-canal"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Gráfico: Funil de Conversão -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Funil de Conversão</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-funil"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========================================================
+             SEÇÃO: LEADS
+             ======================================================== -->
+        <section class="dashboard-section" id="section-leads">
+            <div class="section-header">
+                <h2 class="section-title">Análise de Leads</h2>
+                <p class="section-subtitle">Detalhamento do funil de vendas</p>
+            </div>
+            
+            <div class="charts-grid">
+                <!-- Gráfico: Leads por Status -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Leads por Status</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-leads-status"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Gráfico: Taxa de Conversão Mensal -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Taxa de Conversão Mensal</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-conversao-mensal"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Tabela: Resumo Mensal -->
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Resumo Mensal de Leads</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="table-leads-mensal">
+                            <thead>
+                                <tr>
+                                    <th>Mês</th>
+                                    <th>Criados</th>
+                                    <th>Válidos</th>
+                                    <th>Ganhos</th>
+                                    <th>Perdidos</th>
+                                    <th>Taxa Conv.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Preenchido via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========================================================
+             SEÇÃO: INVESTIMENTOS
+             ======================================================== -->
+        <section class="dashboard-section" id="section-investimentos">
+            <div class="section-header">
+                <h2 class="section-title">Investimentos</h2>
+                <p class="section-subtitle">Análise de gastos e retorno</p>
+            </div>
+            
+            <div class="charts-grid">
+                <!-- Gráfico: Evolução do Investimento -->
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Evolução do Investimento</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-evolucao-investimento"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Gráfico: ROI Mensal -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">ROI Mensal</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-roi-mensal"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Gráfico: Custo por Lead Ganho -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Custo por Lead Ganho</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-custo-lead-ganho"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========================================================
+             SEÇÃO: CANAIS
+             ======================================================== -->
+        <section class="dashboard-section" id="section-canais">
+            <div class="section-header">
+                <h2 class="section-title">Análise por Canal</h2>
+                <p class="section-subtitle">Comparativo Meta Ads vs Google Ads</p>
+            </div>
+            
+            <div class="charts-grid">
+                <!-- Cards de Canais -->
+                <div class="channel-cards">
+                    <!-- Meta Ads -->
+                    <div class="channel-card meta">
+                        <div class="channel-header">
+                            <span class="channel-icon">📘</span>
+                            <span class="channel-name">Meta Ads</span>
+                        </div>
+                        <div class="channel-metrics">
+                            <div class="channel-metric">
+                                <span class="metric-label">Impressões</span>
+                                <span class="metric-value" id="meta-impressoes">--</span>
+                            </div>
+                            <div class="channel-metric">
+                                <span class="metric-label">Cliques</span>
+                                <span class="metric-value" id="meta-cliques">--</span>
+                            </div>
+                            <div class="channel-metric">
+                                <span class="metric-label">Investimento</span>
+                                <span class="metric-value" id="meta-investimento">--</span>
+                            </div>
+                            <div class="channel-metric">
+                                <span class="metric-label">CPC Médio</span>
+                                <span class="metric-value" id="meta-cpc">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Google Ads -->
+                    <div class="channel-card google">
+                        <div class="channel-header">
+                            <span class="channel-icon">📗</span>
+                            <span class="channel-name">Google Ads</span>
+                        </div>
+                        <div class="channel-metrics">
+                            <div class="channel-metric">
+                                <span class="metric-label">Impressões</span>
+                                <span class="metric-value" id="google-impressoes">--</span>
+                            </div>
+                            <div class="channel-metric">
+                                <span class="metric-label">Cliques</span>
+                                <span class="metric-value" id="google-cliques">--</span>
+                            </div>
+                            <div class="channel-metric">
+                                <span class="metric-label">Investimento</span>
+                                <span class="metric-value" id="google-investimento">--</span>
+                            </div>
+                            <div class="channel-metric">
+                                <span class="metric-label">CPC Médio</span>
+                                <span class="metric-value" id="google-cpc">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gráfico: Comparativo de Performance -->
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Comparativo de Performance</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-comparativo-canais"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========================================================
+             SEÇÃO: COMPARATIVO
+             ======================================================== -->
+        <section class="dashboard-section" id="section-comparativo">
+            <div class="section-header">
+                <h2 class="section-title">Comparativo de Períodos</h2>
+                <p class="section-subtitle">Análise de evolução temporal</p>
+            </div>
+            
+            <div class="charts-grid">
+                <!-- Gráfico: Comparativo Semanal -->
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Performance Semanal</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-semanal"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Tabela: Comparativo Semanal -->
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Detalhamento Semanal</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="table-semanal">
+                            <thead>
+                                <tr>
+                                    <th>Semana</th>
+                                    <th>Leads</th>
+                                    <th>Ganhos</th>
+                                    <th>Investimento</th>
+                                    <th>Custo/Lead</th>
+                                    <th>ROI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Preenchido via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <span class="loading-text">Carregando dados...</span>
+    </div>
+    
+    <!-- Toast de Notificações -->
+    <div class="toast-container" id="toast-container"></div>
+    
+    <!-- Scripts do Dashboard -->
+    <script src="js/utils.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

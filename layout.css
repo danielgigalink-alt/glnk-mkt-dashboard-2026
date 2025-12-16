@@ -1,0 +1,269 @@
+/* ============================================================
+   LAYOUT - GLNK MKT DASHBOARD 2026
+   ============================================================
+   Autor: Especialista M3/Dashboards
+   Versão: 1.0.0
+   
+   Sistema de layout responsivo seguindo M3 Window Size Classes.
+   ============================================================ */
+
+/* ============================================================
+   CONTEÚDO PRINCIPAL
+   ============================================================ */
+.main-content {
+    margin-top: 64px;
+    margin-left: 280px;
+    padding: var(--md-sys-spacing-lg);
+    min-height: calc(100vh - 64px);
+    transition: margin-left var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+/* ============================================================
+   SEÇÕES DO DASHBOARD
+   ============================================================ */
+.dashboard-section {
+    display: none;
+    animation: fadeIn var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.dashboard-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.section-header {
+    margin-bottom: var(--md-sys-spacing-lg);
+}
+
+.section-title {
+    font: var(--md-sys-typescale-headline-medium);
+    color: var(--md-sys-color-on-background);
+    margin-bottom: var(--md-sys-spacing-xs);
+}
+
+.section-subtitle {
+    font: var(--md-sys-typescale-body-medium);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ============================================================
+   GRID DE KPIs
+   ============================================================ */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--md-sys-spacing-md);
+    margin-bottom: var(--md-sys-spacing-lg);
+}
+
+/* ============================================================
+   GRID DE GRÁFICOS
+   ============================================================ */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--md-sys-spacing-md);
+}
+
+/* Card grande ocupa 2 colunas */
+.chart-card.large {
+    grid-column: span 2;
+}
+
+/* ============================================================
+   CARDS DE CANAIS
+   ============================================================ */
+.channel-cards {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--md-sys-spacing-md);
+}
+
+/* ============================================================
+   RESPONSIVIDADE - TABLET (Window Size Class: Medium)
+   ============================================================ */
+@media (max-width: 1024px) {
+    /* Drawer escondido por padrão */
+    .navigation-drawer {
+        transform: translateX(-100%);
+    }
+    
+    .navigation-drawer.open {
+        transform: translateX(0);
+    }
+    
+    /* Conteúdo ocupa toda a largura */
+    .main-content {
+        margin-left: 0;
+    }
+    
+    /* Grid de gráficos em coluna única */
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-card.large {
+        grid-column: span 1;
+    }
+    
+    .channel-cards {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   RESPONSIVIDADE - MOBILE (Window Size Class: Compact)
+   ============================================================ */
+@media (max-width: 600px) {
+    /* Top App Bar mais compacta */
+    .top-app-bar {
+        height: 56px;
+        padding: 0 var(--md-sys-spacing-sm);
+    }
+    
+    .top-app-bar__title {
+        font: var(--md-sys-typescale-title-medium);
+    }
+    
+    /* Esconde seletor de período na barra */
+    .period-selector {
+        display: none;
+    }
+    
+    /* Ajusta drawer */
+    .navigation-drawer {
+        top: 56px;
+        width: 100%;
+    }
+    
+    /* Conteúdo principal */
+    .main-content {
+        margin-top: 56px;
+        padding: var(--md-sys-spacing-md);
+    }
+    
+    /* KPI Grid em coluna única */
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* KPI Card mais compacto */
+    .kpi-card {
+        padding: var(--md-sys-spacing-md);
+    }
+    
+    .kpi-value {
+        font: var(--md-sys-typescale-headline-small);
+    }
+    
+    /* Gráficos menores */
+    .chart-container {
+        height: 250px;
+    }
+    
+    /* Tabela com scroll horizontal */
+    .data-table th,
+    .data-table td {
+        padding: var(--md-sys-spacing-sm);
+        white-space: nowrap;
+    }
+    
+    /* Métricas de canal em coluna única */
+    .channel-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   RESPONSIVIDADE - DESKTOP GRANDE (Window Size Class: Expanded)
+   ============================================================ */
+@media (min-width: 1440px) {
+    .main-content {
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: calc(280px + var(--md-sys-spacing-xl));
+    }
+    
+    /* Grid de KPIs com mais colunas */
+    .kpi-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    /* Grid de gráficos com 3 colunas */
+    .charts-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .chart-card.large {
+        grid-column: span 3;
+    }
+    
+    .channel-cards {
+        grid-column: span 3;
+    }
+}
+
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
+
+/* Esconde em mobile */
+.hide-mobile {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .hide-mobile {
+        display: none;
+    }
+}
+
+/* Esconde em desktop */
+.hide-desktop {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .hide-desktop {
+        display: block;
+    }
+}
+
+/* Texto truncado */
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Scroll suave */
+.smooth-scroll {
+    scroll-behavior: smooth;
+}
+
+/* Container com scroll */
+.scroll-container {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-sys-color-outline) transparent;
+}
+
+.scroll-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+    background-color: var(--md-sys-color-outline);
+    border-radius: 4px;
+}

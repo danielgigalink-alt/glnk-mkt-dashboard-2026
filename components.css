@@ -1,0 +1,532 @@
+/* ============================================================
+   COMPONENTES - GLNK MKT DASHBOARD 2026
+   ============================================================
+   Autor: Especialista M3/Dashboards
+   Versão: 1.0.0
+   
+   Estilos dos componentes de interface seguindo M3.
+   ============================================================ */
+
+/* ============================================================
+   RESET E BASE
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font: var(--md-sys-typescale-body-medium);
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
+    min-height: 100vh;
+    transition: background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+                color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+/* ============================================================
+   TOP APP BAR (Barra Superior)
+   ============================================================ */
+.top-app-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: var(--md-sys-color-surface);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--md-sys-spacing-md);
+    z-index: 100;
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.top-app-bar__leading {
+    display: flex;
+    align-items: center;
+    gap: var(--md-sys-spacing-sm);
+}
+
+.top-app-bar__title {
+    font: var(--md-sys-typescale-title-large);
+    color: var(--md-sys-color-on-surface);
+}
+
+.top-app-bar__trailing {
+    display: flex;
+    align-items: center;
+    gap: var(--md-sys-spacing-sm);
+}
+
+/* ============================================================
+   ICON BUTTON (Botão de Ícone)
+   ============================================================ */
+.icon-button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.icon-button:hover {
+    background-color: var(--md-sys-color-surface-variant);
+}
+
+.icon-button:active {
+    background-color: var(--md-sys-color-surface-3);
+}
+
+.icon-button .material-symbols-outlined {
+    font-size: 24px;
+}
+
+/* ============================================================
+   SELECT FIELD (Campo de Seleção)
+   ============================================================ */
+.select-field {
+    height: 40px;
+    padding: 0 var(--md-sys-spacing-md);
+    padding-right: 32px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-body-medium);
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%235f6368' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+}
+
+.select-field:focus {
+    outline: none;
+    border-color: var(--md-sys-color-primary);
+    box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+}
+
+/* ============================================================
+   NAVIGATION DRAWER (Menu Lateral)
+   ============================================================ */
+.navigation-drawer {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    background-color: var(--md-sys-color-surface);
+    border-right: 1px solid var(--md-sys-color-outline-variant);
+    display: flex;
+    flex-direction: column;
+    z-index: 90;
+    transform: translateX(0);
+    transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.drawer-header {
+    padding: var(--md-sys-spacing-md);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.drawer-title {
+    font: var(--md-sys-typescale-title-small);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.drawer-content {
+    flex: 1;
+    padding: var(--md-sys-spacing-sm);
+    overflow-y: auto;
+}
+
+.drawer-footer {
+    padding: var(--md-sys-spacing-md);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.update-info {
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ============================================================
+   NAV ITEM (Item de Navegação)
+   ============================================================ */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--md-sys-spacing-md);
+    padding: var(--md-sys-spacing-md);
+    border-radius: var(--md-sys-shape-corner-full);
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    font: var(--md-sys-typescale-label-large);
+    transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    margin-bottom: var(--md-sys-spacing-xs);
+}
+
+.nav-item:hover {
+    background-color: var(--md-sys-color-surface-variant);
+}
+
+.nav-item.active {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.nav-item .material-symbols-outlined {
+    font-size: 24px;
+}
+
+/* ============================================================
+   DRAWER OVERLAY (Overlay do Menu)
+   ============================================================ */
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: var(--md-sys-color-scrim);
+    z-index: 85;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+                visibility var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.drawer-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================================================
+   KPI CARD (Card de Indicador)
+   ============================================================ */
+.kpi-card {
+    background-color: var(--md-sys-color-surface);
+    border-radius: var(--md-sys-shape-corner-large);
+    padding: var(--md-sys-spacing-lg);
+    box-shadow: var(--md-sys-elevation-1);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--md-sys-spacing-md);
+    transition: box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.kpi-card:hover {
+    box-shadow: var(--md-sys-elevation-2);
+}
+
+.kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kpi-icon.success {
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+}
+
+.kpi-icon.warning {
+    background-color: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+}
+
+.kpi-icon.info {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.kpi-icon .material-symbols-outlined {
+    font-size: 24px;
+}
+
+.kpi-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-sys-spacing-xs);
+}
+
+.kpi-label {
+    font: var(--md-sys-typescale-label-medium);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.kpi-value {
+    font: var(--md-sys-typescale-headline-medium);
+    color: var(--md-sys-color-on-surface);
+}
+
+.kpi-trend {
+    font: var(--md-sys-typescale-label-small);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.kpi-trend.positive {
+    color: var(--md-sys-color-success);
+}
+
+.kpi-trend.negative {
+    color: var(--md-sys-color-error);
+}
+
+/* ============================================================
+   CHART CARD (Card de Gráfico)
+   ============================================================ */
+.chart-card {
+    background-color: var(--md-sys-color-surface);
+    border-radius: var(--md-sys-shape-corner-large);
+    padding: var(--md-sys-spacing-lg);
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--md-sys-spacing-md);
+    flex-wrap: wrap;
+    gap: var(--md-sys-spacing-sm);
+}
+
+.chart-title {
+    font: var(--md-sys-typescale-title-medium);
+    color: var(--md-sys-color-on-surface);
+}
+
+.chart-actions {
+    display: flex;
+    gap: var(--md-sys-spacing-xs);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+/* ============================================================
+   CHIP (Filtro/Tag)
+   ============================================================ */
+.chip {
+    height: 32px;
+    padding: 0 var(--md-sys-spacing-md);
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-label-large);
+    cursor: pointer;
+    transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.chip:hover {
+    background-color: var(--md-sys-color-surface-variant);
+}
+
+.chip.active {
+    background-color: var(--md-sys-color-primary-container);
+    border-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+/* ============================================================
+   DATA TABLE (Tabela de Dados)
+   ============================================================ */
+.table-container {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font: var(--md-sys-typescale-body-medium);
+}
+
+.data-table th,
+.data-table td {
+    padding: var(--md-sys-spacing-md);
+    text-align: left;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.data-table th {
+    font: var(--md-sys-typescale-label-large);
+    color: var(--md-sys-color-on-surface-variant);
+    background-color: var(--md-sys-color-surface-1);
+    position: sticky;
+    top: 0;
+}
+
+.data-table td {
+    color: var(--md-sys-color-on-surface);
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--md-sys-color-surface-variant);
+}
+
+/* ============================================================
+   CHANNEL CARD (Card de Canal)
+   ============================================================ */
+.channel-card {
+    background-color: var(--md-sys-color-surface);
+    border-radius: var(--md-sys-shape-corner-large);
+    padding: var(--md-sys-spacing-lg);
+    box-shadow: var(--md-sys-elevation-1);
+    border-left: 4px solid var(--md-sys-color-primary);
+}
+
+.channel-card.meta {
+    border-left-color: #1877f2;
+}
+
+.channel-card.google {
+    border-left-color: #4285f4;
+}
+
+.channel-header {
+    display: flex;
+    align-items: center;
+    gap: var(--md-sys-spacing-sm);
+    margin-bottom: var(--md-sys-spacing-md);
+}
+
+.channel-icon {
+    font-size: 24px;
+}
+
+.channel-name {
+    font: var(--md-sys-typescale-title-medium);
+    color: var(--md-sys-color-on-surface);
+}
+
+.channel-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--md-sys-spacing-md);
+}
+
+.channel-metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-sys-spacing-xs);
+}
+
+.metric-label {
+    font: var(--md-sys-typescale-label-small);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.metric-value {
+    font: var(--md-sys-typescale-title-medium);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* ============================================================
+   LOADING OVERLAY (Carregamento)
+   ============================================================ */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: var(--md-sys-color-scrim);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--md-sys-spacing-md);
+    z-index: 200;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+                visibility var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--md-sys-color-surface);
+    border-top-color: var(--md-sys-color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font: var(--md-sys-typescale-body-large);
+    color: var(--md-sys-color-surface);
+}
+
+/* ============================================================
+   TOAST (Notificação)
+   ============================================================ */
+.toast-container {
+    position: fixed;
+    bottom: var(--md-sys-spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-sys-spacing-sm);
+}
+
+.toast {
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    padding: var(--md-sys-spacing-md) var(--md-sys-spacing-lg);
+    border-radius: var(--md-sys-shape-corner-small);
+    font: var(--md-sys-typescale-body-medium);
+    box-shadow: var(--md-sys-elevation-3);
+    animation: slideUp var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.toast.error {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+.toast.success {
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+}

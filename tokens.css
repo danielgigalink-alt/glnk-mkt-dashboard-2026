@@ -1,0 +1,255 @@
+/* ============================================================
+   TOKENS DE DESIGN - MATERIAL DESIGN 3
+   ============================================================
+   Autor: Especialista M3/Dashboards
+   Versão: 1.0.0
+   
+   Este arquivo contém todos os tokens de design seguindo
+   a especificação do Material Design 3 (M3).
+   
+   Referência: https://m3.material.io/foundations/design-tokens
+   ============================================================ */
+
+/* ============================================================
+   TEMA CLARO (Padrão)
+   ============================================================ */
+:root {
+    /* --------------------------------------------------------
+       CORES PRIMÁRIAS
+       Baseado na paleta azul do Google/Material
+       -------------------------------------------------------- */
+    --md-sys-color-primary: #1a73e8;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #d3e3fd;
+    --md-sys-color-on-primary-container: #001d35;
+    
+    /* --------------------------------------------------------
+       CORES SECUNDÁRIAS
+       -------------------------------------------------------- */
+    --md-sys-color-secondary: #5f6368;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #e8eaed;
+    --md-sys-color-on-secondary-container: #1f1f1f;
+    
+    /* --------------------------------------------------------
+       CORES TERCIÁRIAS
+       -------------------------------------------------------- */
+    --md-sys-color-tertiary: #7c5800;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #ffdea6;
+    --md-sys-color-on-tertiary-container: #261900;
+    
+    /* --------------------------------------------------------
+       CORES DE ERRO
+       -------------------------------------------------------- */
+    --md-sys-color-error: #d93025;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #fce8e6;
+    --md-sys-color-on-error-container: #410002;
+    
+    /* --------------------------------------------------------
+       CORES DE SUCESSO (Extensão customizada)
+       -------------------------------------------------------- */
+    --md-sys-color-success: #188038;
+    --md-sys-color-on-success: #ffffff;
+    --md-sys-color-success-container: #ceead6;
+    --md-sys-color-on-success-container: #002106;
+    
+    /* --------------------------------------------------------
+       CORES DE AVISO (Extensão customizada)
+       -------------------------------------------------------- */
+    --md-sys-color-warning: #f9ab00;
+    --md-sys-color-on-warning: #000000;
+    --md-sys-color-warning-container: #fef7e0;
+    --md-sys-color-on-warning-container: #261900;
+    
+    /* --------------------------------------------------------
+       CORES DE SUPERFÍCIE
+       -------------------------------------------------------- */
+    --md-sys-color-background: #ffffff;
+    --md-sys-color-on-background: #1f1f1f;
+    --md-sys-color-surface: #ffffff;
+    --md-sys-color-on-surface: #1f1f1f;
+    --md-sys-color-surface-variant: #f1f3f4;
+    --md-sys-color-on-surface-variant: #5f6368;
+    
+    /* Níveis de elevação de superfície */
+    --md-sys-color-surface-1: #f8f9fa;
+    --md-sys-color-surface-2: #f1f3f4;
+    --md-sys-color-surface-3: #e8eaed;
+    --md-sys-color-surface-4: #dadce0;
+    --md-sys-color-surface-5: #bdc1c6;
+    
+    /* --------------------------------------------------------
+       CORES DE CONTORNO
+       -------------------------------------------------------- */
+    --md-sys-color-outline: #dadce0;
+    --md-sys-color-outline-variant: #e8eaed;
+    
+    /* --------------------------------------------------------
+       CORES INVERSAS
+       -------------------------------------------------------- */
+    --md-sys-color-inverse-surface: #303134;
+    --md-sys-color-inverse-on-surface: #f1f3f4;
+    --md-sys-color-inverse-primary: #a8c7fa;
+    
+    /* --------------------------------------------------------
+       SOMBRAS
+       -------------------------------------------------------- */
+    --md-sys-color-shadow: rgba(0, 0, 0, 0.15);
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.32);
+    
+    /* --------------------------------------------------------
+       TIPOGRAFIA
+       -------------------------------------------------------- */
+    --md-sys-typescale-display-large: 500 57px/64px 'Roboto', sans-serif;
+    --md-sys-typescale-display-medium: 500 45px/52px 'Roboto', sans-serif;
+    --md-sys-typescale-display-small: 500 36px/44px 'Roboto', sans-serif;
+    
+    --md-sys-typescale-headline-large: 500 32px/40px 'Roboto', sans-serif;
+    --md-sys-typescale-headline-medium: 500 28px/36px 'Roboto', sans-serif;
+    --md-sys-typescale-headline-small: 500 24px/32px 'Roboto', sans-serif;
+    
+    --md-sys-typescale-title-large: 500 22px/28px 'Roboto', sans-serif;
+    --md-sys-typescale-title-medium: 500 16px/24px 'Roboto', sans-serif;
+    --md-sys-typescale-title-small: 500 14px/20px 'Roboto', sans-serif;
+    
+    --md-sys-typescale-body-large: 400 16px/24px 'Roboto', sans-serif;
+    --md-sys-typescale-body-medium: 400 14px/20px 'Roboto', sans-serif;
+    --md-sys-typescale-body-small: 400 12px/16px 'Roboto', sans-serif;
+    
+    --md-sys-typescale-label-large: 500 14px/20px 'Roboto', sans-serif;
+    --md-sys-typescale-label-medium: 500 12px/16px 'Roboto', sans-serif;
+    --md-sys-typescale-label-small: 500 11px/16px 'Roboto', sans-serif;
+    
+    /* --------------------------------------------------------
+       FORMAS (Border Radius)
+       -------------------------------------------------------- */
+    --md-sys-shape-corner-none: 0px;
+    --md-sys-shape-corner-extra-small: 4px;
+    --md-sys-shape-corner-small: 8px;
+    --md-sys-shape-corner-medium: 12px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-extra-large: 28px;
+    --md-sys-shape-corner-full: 9999px;
+    
+    /* --------------------------------------------------------
+       ELEVAÇÃO (Sombras)
+       -------------------------------------------------------- */
+    --md-sys-elevation-0: none;
+    --md-sys-elevation-1: 0 1px 2px 0 var(--md-sys-color-shadow);
+    --md-sys-elevation-2: 0 1px 3px 0 var(--md-sys-color-shadow), 0 1px 2px -1px var(--md-sys-color-shadow);
+    --md-sys-elevation-3: 0 4px 6px -1px var(--md-sys-color-shadow), 0 2px 4px -2px var(--md-sys-color-shadow);
+    --md-sys-elevation-4: 0 10px 15px -3px var(--md-sys-color-shadow), 0 4px 6px -4px var(--md-sys-color-shadow);
+    --md-sys-elevation-5: 0 20px 25px -5px var(--md-sys-color-shadow), 0 8px 10px -6px var(--md-sys-color-shadow);
+    
+    /* --------------------------------------------------------
+       TRANSIÇÕES
+       -------------------------------------------------------- */
+    --md-sys-motion-duration-short: 150ms;
+    --md-sys-motion-duration-medium: 250ms;
+    --md-sys-motion-duration-long: 400ms;
+    --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    
+    /* --------------------------------------------------------
+       ESPAÇAMENTO
+       -------------------------------------------------------- */
+    --md-sys-spacing-xs: 4px;
+    --md-sys-spacing-sm: 8px;
+    --md-sys-spacing-md: 16px;
+    --md-sys-spacing-lg: 24px;
+    --md-sys-spacing-xl: 32px;
+    --md-sys-spacing-xxl: 48px;
+    
+    /* --------------------------------------------------------
+       CORES DE GRÁFICOS
+       -------------------------------------------------------- */
+    --chart-color-1: #1a73e8;
+    --chart-color-2: #188038;
+    --chart-color-3: #f9ab00;
+    --chart-color-4: #e37400;
+    --chart-color-5: #d93025;
+    --chart-color-6: #9334e6;
+    --chart-color-7: #00acc1;
+    --chart-color-8: #5f6368;
+}
+
+/* ============================================================
+   TEMA ESCURO
+   ============================================================ */
+[data-theme="dark"] {
+    /* Cores Primárias */
+    --md-sys-color-primary: #a8c7fa;
+    --md-sys-color-on-primary: #003063;
+    --md-sys-color-primary-container: #00468a;
+    --md-sys-color-on-primary-container: #d3e3fd;
+    
+    /* Cores Secundárias */
+    --md-sys-color-secondary: #bdc1c6;
+    --md-sys-color-on-secondary: #303134;
+    --md-sys-color-secondary-container: #5f6368;
+    --md-sys-color-on-secondary-container: #e8eaed;
+    
+    /* Cores Terciárias */
+    --md-sys-color-tertiary: #ffc107;
+    --md-sys-color-on-tertiary: #3e2e00;
+    --md-sys-color-tertiary-container: #5a4300;
+    --md-sys-color-on-tertiary-container: #ffdea6;
+    
+    /* Cores de Erro */
+    --md-sys-color-error: #f28b82;
+    --md-sys-color-on-error: #601410;
+    --md-sys-color-error-container: #8c1d18;
+    --md-sys-color-on-error-container: #fce8e6;
+    
+    /* Cores de Sucesso */
+    --md-sys-color-success: #81c995;
+    --md-sys-color-on-success: #003913;
+    --md-sys-color-success-container: #005222;
+    --md-sys-color-on-success-container: #ceead6;
+    
+    /* Cores de Aviso */
+    --md-sys-color-warning: #fdd663;
+    --md-sys-color-on-warning: #3e2e00;
+    --md-sys-color-warning-container: #5a4300;
+    --md-sys-color-on-warning-container: #fef7e0;
+    
+    /* Cores de Superfície */
+    --md-sys-color-background: #1f1f1f;
+    --md-sys-color-on-background: #e8eaed;
+    --md-sys-color-surface: #1f1f1f;
+    --md-sys-color-on-surface: #e8eaed;
+    --md-sys-color-surface-variant: #303134;
+    --md-sys-color-on-surface-variant: #bdc1c6;
+    
+    /* Níveis de elevação de superfície */
+    --md-sys-color-surface-1: #28292a;
+    --md-sys-color-surface-2: #303134;
+    --md-sys-color-surface-3: #3c4043;
+    --md-sys-color-surface-4: #5f6368;
+    --md-sys-color-surface-5: #80868b;
+    
+    /* Cores de Contorno */
+    --md-sys-color-outline: #5f6368;
+    --md-sys-color-outline-variant: #3c4043;
+    
+    /* Cores Inversas */
+    --md-sys-color-inverse-surface: #e8eaed;
+    --md-sys-color-inverse-on-surface: #303134;
+    --md-sys-color-inverse-primary: #1a73e8;
+    
+    /* Sombras */
+    --md-sys-color-shadow: rgba(0, 0, 0, 0.5);
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.6);
+    
+    /* Cores de Gráficos (ajustadas para tema escuro) */
+    --chart-color-1: #8ab4f8;
+    --chart-color-2: #81c995;
+    --chart-color-3: #fdd663;
+    --chart-color-4: #fcad70;
+    --chart-color-5: #f28b82;
+    --chart-color-6: #c58af9;
+    --chart-color-7: #78d9ec;
+    --chart-color-8: #9aa0a6;
+}
